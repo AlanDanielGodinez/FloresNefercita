@@ -185,7 +185,8 @@ const data = [
     [204, 215, .85, "alstro"]
 ];
 
-// Tallos y hojas
+// ==================== TALLOS Y HOJAS ====================
+
 data.forEach(([x, y]) => {
     el("path", {
         d: `M${x} ${y} Q${x} 245 200 340`
@@ -203,7 +204,8 @@ data.forEach(([x, y]) => {
     }, stems);
 });
 
-// Generación de las flores
+// ==================== GENERACIÓN DE FLORES ====================
+
 data.forEach(([x, y, size, type, color], i) => {
     const position = el("g", {
         transform: `translate(${x} ${y}) scale(${size})`
@@ -223,27 +225,70 @@ data.forEach(([x, y, size, type, color], i) => {
     }
 });
 
-// Música de fondo
+// ==================== MÚSICA Y BOTONES ====================
+
 const music = document.getElementById("bg-music");
+const replay = document.getElementById("replay");
+const startBtn = document.getElementById("start-btn");
+const intro = document.getElementById("intro");
+const ramo = document.getElementById("ramo");
 
-// Repetir animación y reproducir música
-document.getElementById("replay")
-    .addEventListener("click", () => {
+music.volume = 1;
 
-        music.currentTime = 0;
+// Reproducir la canción desde el principio
+function playMusic() {
+    music.currentTime = 0;
 
-        music.play().catch(error => {
-            console.log("Error al reproducir música:", error);
+    const playPromise = music.play();
+
+    if (playPromise !== undefined) {
+        playPromise.catch(function (error) {
+            console.error("Error al reproducir música:", error);
+
+            alert(
+                "No se pudo reproducir la música.\n\n" +
+                "Error: " + error.name + "\n" +
+                "Detalle: " + error.message
+            );
         });
+    }
+}
 
-        document.querySelectorAll(".bloom").forEach(b => {
-            b.style.animation = "none";
-            void b.getBoundingClientRect();
-            b.style.animation = "";
-        });
+// Reiniciar la animación de las flores
+function restartFlowers() {
+    document.querySelectorAll(".bloom").forEach(function (bloom) {
+        bloom.style.animation = "none";
+        void bloom.getBoundingClientRect();
+        bloom.style.animation = "";
     });
+}
 
-    // ============== CIELO ESTRELLADO ==============
+// ==================== BOTÓN TÓCAME ====================
+
+startBtn.addEventListener("click", function () {
+    // Reproducir música directamente con el clic
+    playMusic();
+
+    // Ocultar pantalla inicial
+    intro.hidden = true;
+
+    // Mostrar ramo
+    ramo.hidden = false;
+
+    // Iniciar animación de flores
+    restartFlowers();
+});
+
+// ==================== VOLVER A VER EL RAMO ====================
+
+replay.addEventListener("click", function () {
+    
+
+    // Reiniciar flores
+    restartFlowers();
+});
+
+// ==================== CIELO ESTRELLADO ====================
 
 const sky = document.getElementById("starry-sky");
 const ctxSky = sky.getContext("2d");
@@ -294,7 +339,8 @@ function resizeSky() {
     shootingStars = [];
 }
 
-// Dibujar estrellas pequeñas que titilan
+// ==================== ESTRELLAS PEQUEÑAS ====================
+
 function drawStars(time) {
     for (const star of stars) {
         const brightness = reducedMotion
@@ -317,7 +363,8 @@ function drawStars(time) {
     }
 }
 
-// Crear una estrella fugaz
+// ==================== ESTRELLAS FUGACES ====================
+
 function createShootingStar() {
     shootingStars.push({
         x: random(skyWidth * 0.35, skyWidth + 80),
@@ -380,7 +427,8 @@ function drawShootingStars(dt) {
     });
 }
 
-// Estrellas 
+// ==================== ANIMACIÓN DEL CIELO ====================
+
 let lastSkyFrame = 0;
 
 function animateSky(time) {
@@ -397,7 +445,6 @@ function animateSky(time) {
     if (!reducedMotion) {
         if (time >= nextShootingStar) {
             createShootingStar();
-
             nextShootingStar = time + random(3500, 7500);
         }
 
@@ -407,7 +454,14 @@ function animateSky(time) {
 }
 
 resizeSky();
-window.addEventListener("resize", resizeSky);
+
+window.addEventListener("resize", function () {
+    resizeSky();
+
+    if (reducedMotion) {
+        drawStars(0);
+    }
+});
 
 nextShootingStar = performance.now() + 1500;
 requestAnimationFrame(animateSky);

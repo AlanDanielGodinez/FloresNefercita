@@ -1,3 +1,5 @@
+/* ==================== CONFIGURACIÓN GENERAL ==================== */
+
 * {
     box-sizing: border-box;
 }
@@ -8,20 +10,32 @@ body {
     min-height: 100svh;
     display: grid;
     place-items: center;
+
     background: radial-gradient(
         ellipse at 50% 30%,
         #47263e,
         #1b1325 65%,
         #100e1b
     );
+
     color: #fff1f4;
     font-family: Georgia, serif;
     text-align: center;
+    overflow-x: hidden;
 }
 
+/* ==================== CONTENIDO DEL RAMO ==================== */
+
 main {
+    position: relative;
+    z-index: 1;
     width: min(100%, 520px);
     padding: 18px 12px 26px;
+}
+
+#ramo[hidden],
+#intro[hidden] {
+    display: none !important;
 }
 
 h1 {
@@ -29,6 +43,7 @@ h1 {
     font-weight: normal;
     margin: 0;
     color: #ffd9e4;
+    text-shadow: 0 0 18px rgba(255, 170, 205, .35);
 }
 
 p {
@@ -44,6 +59,8 @@ svg {
     overflow: visible;
 }
 
+/* ==================== ANIMACIÓN DE FLORES ==================== */
+
 .bloom {
     transform-box: fill-box;
     transform-origin: center;
@@ -56,20 +73,30 @@ svg {
         transform: scale(0);
         opacity: 0;
     }
+
     to {
         transform: scale(1);
         opacity: 1;
     }
 }
 
+/* ==================== DESTELLOS ==================== */
+
 .spark {
     animation: twinkle 2s infinite alternate;
 }
 
 @keyframes twinkle {
-    from { opacity: .2; }
-    to { opacity: .9; }
+    from {
+        opacity: .2;
+    }
+
+    to {
+        opacity: .9;
+    }
 }
+
+/* ==================== BOTONES GENERALES ==================== */
 
 button {
     background: #ffffff14;
@@ -79,17 +106,97 @@ button {
     padding: 10px 20px;
     font: inherit;
     cursor: pointer;
+    transition: background .3s, box-shadow .3s;
 }
 
 button:hover {
     background: #ffffff25;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
+button:focus-visible {
+    outline: 2px solid #ffd9e4;
+    outline-offset: 5px;
+}
+
+/* ==================== PANTALLA INICIAL ==================== */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        ellipse at center,
+        #47263e,
+        #1b1325 65%,
+        #100e1b
+    );
+}
+
+/* ==================== BOTÓN TÓCAME ==================== */
+
+#start-btn {
+    position: relative;
+    padding: 18px 42px;
+    border: 1px solid #ffd6e7;
+    border-radius: 50px;
+
+    background: linear-gradient(
+        135deg,
+        #f7a6c4,
+        #c66b9b
+    );
+
+    color: white;
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+
+    animation: latido 1.4s ease-in-out infinite;
+    box-shadow: 0 0 25px rgba(255, 150, 200, .6);
+}
+
+#start-btn::before {
+    content: "♥";
+    display: inline-block;
+    margin-right: 10px;
+    color: #fff0f5;
+}
+
+#start-btn:active {
+    animation: none;
+    transform: scale(.95);
+}
+
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(255, 150, 200, .5);
+    }
+
+    50% {
+        transform: scale(1.12);
+        box-shadow: 0 0 45px rgba(255, 150, 200, .9);
     }
 }
+
+/* ==================== BOTÓN VOLVER A VER ==================== */
+
+#replay {
+    margin-top: 12px;
+    margin-bottom: 10px;
+    padding: 12px 24px;
+}
+
+#replay:hover {
+    box-shadow: 0 0 18px rgba(255, 150, 200, .35);
+}
+
+/* ==================== CIELO ESTRELLADO ==================== */
+
 #starry-sky {
     position: fixed;
     inset: 0;
@@ -99,7 +206,31 @@ button:hover {
     z-index: 0;
 }
 
-main {
-    position: relative;
-    z-index: 1;
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 480px) {
+    main {
+        padding: 16px 10px 24px;
+    }
+
+    p {
+        font-size: 16px;
+        margin: 8px 10px 14px;
+    }
+
+    #start-btn {
+        font-size: 22px;
+        padding: 16px 36px;
+    }
+}
+
+/* ==================== MOVIMIENTO REDUCIDO ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

@@ -7,8 +7,16 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <!-- Pantalla inicial -->
+    <div id="intro">
+        <button id="start-btn" type="button">
+            Tócame
+        </button>
+    </div>
+
     <canvas id="starry-sky" aria-hidden="true"></canvas>
-    <main>
+
+    <main id="ramo" hidden>
         <h1>Un ramo para ti Nefercitaaaa</h1>
 
         <svg viewBox="0 0 400 430"
@@ -41,7 +49,7 @@
                 <circle cx="365" cy="165" r="3"/>
             </g>
 
-            <!--- Flores --> 
+            <!-- Flores -->
             <g id="stems" stroke="#789b75" stroke-width="5"
                fill="none" stroke-linecap="round"></g>
             <g id="flowers"></g>
@@ -71,17 +79,16 @@
         </svg>
 
         <p>Para ti Nefercitaaaa, con mucho cariño y aprecio ya te quiero ver, te extraño muchooo se que tu tambien y me quieres todavia, aunque ya no me lo digas, pero yo lo se.</p>
-        <p> Te quiero muchooooooo</p>
+
+        <p>Te quiero muchooooooo</p>
+
         <button id="replay" type="button">
             Volver a ver el ramo
         </button>
     </main>
-    <audio id="bg-music" loop preload="auto">
-    <source
-        src="musica/Lana Del Rey - Say Yes To Heaven.mp3"
-        type="audio/mpeg"
-    >
-</audio>
+
+    <audio id="bg-music" src="./musica/lana.mp3" preload="auto"></audio>
+
     <script src="js/main.js"></script>
 </body>
 </html>
