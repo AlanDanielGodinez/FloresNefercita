@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un ramo para ti Nefercitaaaa</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <canvas id="starry-sky" aria-hidden="true"></canvas>
+    <main>
+        <h1>Un ramo para ti Nefercitaaaa</h1>
+
+        <svg viewBox="0 0 400 430"
+             role="img"
+             aria-label="Ramo animado de flores rosadas y lilas">
+
+            <defs>
+                <linearGradient id="wrap" x2="1" y2="1">
+                    <stop stop-color="#f4bdc9"/>
+                    <stop offset="1" stop-color="#ad6b91"/>
+                </linearGradient>
+
+                <radialGradient id="petal">
+                    <stop stop-color="#ffe2eb"/>
+                    <stop offset=".65" stop-color="#f497b7"/>
+                    <stop offset="1" stop-color="#d95f91"/>
+                </radialGradient>
+
+                <radialGradient id="lila">
+                    <stop stop-color="#f5e3ff"/>
+                    <stop offset="1" stop-color="#ac82d2"/>
+                </radialGradient>
+            </defs>
+
+            <!-- Destellos -->
+            <g fill="#ffd6e6" class="spark">
+                <path d="M32 95l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+                <path d="M354 42l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+                <circle cx="75" cy="38" r="3"/>
+                <circle cx="365" cy="165" r="3"/>
+            </g>
+
+            <!--- Flores --> 
+            <g id="stems" stroke="#789b75" stroke-width="5"
+               fill="none" stroke-linecap="round"></g>
+            <g id="flowers"></g>
+
+            <!-- Envoltura -->
+            <path d="M56 240 Q130 274 202 294
+                     Q267 263 345 233 L230 402
+                     Q201 418 173 402Z"
+                  fill="url(#wrap)"/>
+
+            <path d="M56 240 L201 326 L173 402Z"
+                  fill="#e7a6bb"/>
+            <path d="M345 233 L201 326 L230 402Z"
+                  fill="#c982a0"/>
+
+            <!-- Cinta y moño -->
+            <path d="M165 353 Q202 364 240 352
+                     L234 369 Q201 378 171 369Z"
+                  fill="#8c416b"/>
+
+            <path d="M200 363 C160 325 145 354 200 365
+                     C240 326 257 353 200 365"
+                  fill="none" stroke="#f6c2d6" stroke-width="7"/>
+
+            <path d="M197 367l-16 35 18-10 8-24 15 35 6-15-18-23"
+                  fill="#a64d79"/>
+        </svg>
+
+        <p>Para ti Nefercitaaaa, con mucho cariño y aprecio ya te quiero ver, te extraño muchooo se que tu tambien y me quieres todavia, aunque ya no me lo digas, pero yo lo se.</p>
+        <p> Te quiero muchooooooo</p>
+        <button id="replay" type="button">
+            Volver a ver el ramo
+        </button>
+    </main>
+    <audio id="bg-music" loop preload="auto">
+    <source
+        src="musica/Lana Del Rey - Say Yes To Heaven.mp3"
+        type="audio/mpeg"
+    >
+</audio>
+    <script src="js/main.js"></script>
+</body>
+</html>
